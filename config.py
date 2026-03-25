@@ -4,3 +4,4 @@ from dataclasses import dataclass
 class Fee_type:
     percent: float
     fixed: int
+    description: str
