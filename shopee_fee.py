@@ -10,6 +10,7 @@ if st.button("Xem giá bán"):
 
     price = shopee_selling_price(cost, desired_income)
     tax = total_tax_hkd(desired_income)
+    total_shopee_fee = sum(price * fee.percent + fee.fixed for fee in Shopee_fee.values())
 
     # Thông tin đầu vào
     st.markdown(f"""
@@ -19,20 +20,16 @@ if st.button("Xem giá bán"):
 """)
 
     # Thuế
-    st.markdown(f"""
-### Thuế HKD Red Bean
-- Thuế TNCN (17% lợi nhuận): **{tax:,.0f}đ**
-- Thuế Shopee: xem bên dưới
-""")
+    st.markdown(f"### Thuế HKD Red Bean\n- Thuế TNCN: **{tax:,.0f}đ**")
 
-    # 🔹 Phí Shopee, cần sửa lại để print ra từng loại phí
+    # Phí Shopee, cần sửa lại để print ra từng loại phí
     st.markdown("### Phí Shopee")
-    st.write(f"Tổng phí Shopee: {int(price - cost - desired_income - total_tax_hkd(desired_income)):,}")
-    # for fee, amount in Shopee_fee.items():
-    #     st.markdown(f"- Phí {fee}: **{amount.percent * 100:.0f}%**")
+    st.write(f"Tổng phí Shopee: {int(total_shopee_fee):,}")
+    for fee, fee_att in Shopee_fee.items():
+        st.markdown(f"- {fee_att.description}:  {(price*fee_att.percent + fee_att.fixed):,.0f} ({fee_att.percent * 100:.1f}%)")
 
-    # 🔹 Giá bán cuối cùng
+    # Giá bán cuối cùng
     st.markdown(f"""
-### 💰 Giá bán đề xuất
-👉 **{price:,.0f}đ**
+### Giá bán đề xuất
+ **{price:,.0f}đ**
 """)
